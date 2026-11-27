@@ -39,6 +39,6 @@ Aplikasi menggunakan LocalStorage browser.
 Data tersimpan pada browser masing-masing pengguna.
 
 ## Pengembang
-Nama: [Isi Nama Kamu]
-Program Studi: [Isi Program Studi]
-Universitas: [Isi Nama Universitas]
+Nama: [Maria Asni Daiman]
+Program Studi: [Teknologi Informasi]
+Universitas: [Universitas CItra Bangsa]
