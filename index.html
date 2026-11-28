@@ -1,303 +1,290 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Informasi Kepegawaian</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Informasi Kepegawaian</title>
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  >
 </head>
 <body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fas fa-users"></i>
+        <h2>SIPEG</h2>
+      </div>
 
-    <div class="container">
+      <p class="menu-title">MENU UTAMA</p>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <div class="logo">
-                <i class="fas fa-users"></i>
-                <h2>SIPEG</h2>
-            </div>
+      <nav>
+        <a href="#" class="nav-link active" data-page="dashboard">
+          <i class="fas fa-chart-pie"></i>
+          Dashboard
+        </a>
 
-            <p class="menu-title">MENU UTAMA</p>
+        <a href="#" class="nav-link" data-page="pegawai">
+          <i class="fas fa-users"></i>
+          Data Pegawai
+        </a>
 
-            <nav>
-                <a href="#" class="nav-link active" data-page="dashboard">
-                    <i class="fas fa-chart-pie"></i>
-                    Dashboard
-                </a>
+        <a href="#" class="nav-link" data-page="jabatan">
+          <i class="fas fa-briefcase"></i>
+          Jabatan
+        </a>
 
-                <a href="#" class="nav-link" data-page="pegawai">
-                    <i class="fas fa-users"></i>
-                    Data Pegawai
-                </a>
+        <a href="#" class="nav-link" data-page="laporan">
+          <i class="fas fa-file-alt"></i>
+          Laporan
+        </a>
+      </nav>
 
-                <a href="#" class="nav-link" data-page="jabatan">
-                    <i class="fas fa-briefcase"></i>
-                    Jabatan
-                </a>
-
-                <a href="#" class="nav-link" data-page="laporan">
-                    <i class="fas fa-file-alt"></i>
-                    Laporan
-                </a>
-            </nav>
-
-            <div class="sidebar-footer">
-                <i class="fas fa-circle-user"></i>
-                <div>
-                    <strong>Administrator</strong>
-                    <small>Admin Sistem</small>
-                </div>
-            </div>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-
-            <header class="topbar">
-                <div>
-                    <h2 id="page-title">Dashboard</h2>
-                    <p>Sistem Informasi Kepegawaian</p>
-                </div>
-
-                <div class="admin-info">
-                    <i class="fas fa-user-circle"></i>
-                    <span>Admin</span>
-                </div>
-            </header>
-
-            <!-- DASHBOARD -->
-            <section id="dashboard" class="page active">
-
-                <div class="welcome">
-                    <h2>Selamat Datang, Administrator!</h2>
-                    <p>Berikut ringkasan informasi data kepegawaian.</p>
-                </div>
-
-                <div class="stat-cards">
-
-                    <div class="stat-card blue">
-                        <div>
-                            <p>Total Pegawai</p>
-                            <h2 id="totalPegawai">0</h2>
-                        </div>
-                        <i class="fas fa-users"></i>
-                    </div>
-
-                    <div class="stat-card green">
-                        <div>
-                            <p>Pegawai Aktif</p>
-                            <h2 id="pegawaiAktif">0</h2>
-                        </div>
-                        <i class="fas fa-user-check"></i>
-                    </div>
-
-                    <div class="stat-card orange">
-                        <div>
-                            <p>Pegawai Nonaktif</p>
-                            <h2 id="pegawaiNonaktif">0</h2>
-                        </div>
-                        <i class="fas fa-user-times"></i>
-                    </div>
-
-                    <div class="stat-card purple">
-                        <div>
-                            <p>Total Jabatan</p>
-                            <h2 id="totalJabatan">0</h2>
-                        </div>
-                        <i class="fas fa-briefcase"></i>
-                    </div>
-
-                </div>
-
-                <div class="content-box">
-                    <h3>Data Pegawai Terbaru</h3>
-
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>ID Pegawai</th>
-                                    <th>Nama Pegawai</th>
-                                    <th>Jabatan</th>
-                                    <th>Departemen</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="dashboardTable"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- DATA PEGAWAI -->
-            <section id="pegawai" class="page">
-
-                <div class="content-box">
-
-                    <div class="section-header">
-                        <div>
-                            <h3>Data Pegawai</h3>
-                            <p>Kelola seluruh informasi pegawai.</p>
-                        </div>
-
-                        <button class="btn-primary" onclick="openForm()">
-                            <i class="fas fa-plus"></i>
-                            Tambah Pegawai
-                        </button>
-                    </div>
-
-                    <div class="toolbar">
-                        <input type="text" id="searchInput"
-                            placeholder="Cari nama atau ID pegawai...">
-
-                        <select id="filterStatus">
-                            <option value="">Semua Status</option>
-                            <option value="Aktif">Aktif</option>
-                            <option value="Nonaktif">Nonaktif</option>
-                        </select>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>ID Pegawai</th>
-                                    <th>Nama Pegawai</th>
-                                    <th>Jenis Kelamin</th>
-                                    <th>Jabatan</th>
-                                    <th>Departemen</th>
-                                    <th>Status</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="employeeTable"></tbody>
-                        </table>
-                    </div>
-
-                    <p id="dataCount" class="data-count"></p>
-
-                </div>
-            </section>
-
-            <!-- JABATAN -->
-            <section id="jabatan" class="page">
-                <div class="content-box">
-                    <h3>Informasi Jabatan</h3>
-                    <p>Daftar jabatan yang terdapat dalam sistem kepegawaian.</p>
-                    <div id="positionList" class="position-list"></div>
-                </div>
-            </section>
-
-            <!-- LAPORAN -->
-            <section id="laporan" class="page">
-                <div class="content-box">
-                    <h3>Laporan Kepegawaian</h3>
-                    <p>Ringkasan informasi data pegawai.</p>
-
-                    <div id="reportContent"></div>
-
-                    <button class="btn-primary" onclick="window.print()">
-                        <i class="fas fa-print"></i>
-                        Cetak Laporan
-                    </button>
-                </div>
-            </section>
-
-        </main>
-    </div>
-
-    <!-- FORM MODAL -->
-    <div id="employeeModal" class="modal">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h3 id="modalTitle">Tambah Pegawai</h3>
-                <button class="close-btn" onclick="closeForm()">&times;</button>
-            </div>
-
-            <form id="employeeForm">
-
-                <input type="hidden" id="editId">
-
-                <label>ID Pegawai</label>
-                <input type="text" id="employeeId" required>
-
-                <label>Nama Pegawai</label>
-                <input type="text" id="employeeName" required>
-
-                <label>Jenis Kelamin</label>
-                <select id="gender" required>
-                    <option value="">Pilih Jenis Kelamin</option>
-                    <option value="Laki-laki">Laki-laki</option>
-                    <option value="Perempuan">Perempuan</option>
-                </select>
-
-                <label>Jabatan</label>
-                <select id="position" required>
-                    <option value="">Pilih Jabatan</option>
-                    <option value="Direktur">Direktur</option>
-                    <option value="Manager">Manager</option>
-                    <option value="Supervisor">Supervisor</option>
-                    <option value="Staff Administrasi">Staff Administrasi</option>
-                    <option value="Staff Keuangan">Staff Keuangan</option>
-                    <option value="Staff IT">Staff IT</option>
-                    <option value="Staff HRD">Staff HRD</option>
-                    <option value="Staff Operasional">Staff Operasional</option>
-                </select>
-
-                <label>Departemen</label>
-                <input type="text" id="department" required>
-
-                <label>Email</label>
-                <input type="email" id="email" required>
-
-                <label>Nomor Telepon</label>
-                <input type="tel" id="phone" required>
-
-                <label>Tanggal Masuk</label>
-                <input type="date" id="joinDate" required>
-
-                <label>Status Pegawai</label>
-                <select id="status" required>
-                    <option value="Aktif">Aktif</option>
-                    <option value="Nonaktif">Nonaktif</option>
-                </select>
-
-                <div class="form-buttons">
-                    <button type="button" class="btn-secondary"
-                        onclick="closeForm()">Batal</button>
-
-                    <button type="submit" class="btn-primary">
-                        Simpan Data
-                    </button>
-                </div>
-
-            </form>
+      <div class="sidebar-footer">
+        <i class="fas fa-circle-user"></i>
+        <div>
+          <strong>Administrator</strong>
+          <small>Admin Sistem</small>
         </div>
-    </div>
+      </div>
+    </aside>
 
-    <!-- DETAIL MODAL -->
-    <div id="detailModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Detail Pegawai</h3>
-                <button class="close-btn" onclick="closeDetail()">&times;</button>
-            </div>
-            <div id="detailContent"></div>
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Dashboard</h2>
+          <p>Sistem Informasi Kepegawaian</p>
         </div>
+
+        <div class="admin-info">
+          <i class="fas fa-user-circle"></i>
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page active">
+        <div class="welcome">
+          <h2>Selamat Datang, Administrator!</h2>
+          <p>Berikut ringkasan informasi data kepegawaian.</p>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card blue">
+            <div>
+              <p>Total Pegawai</p>
+              <h2 id="totalPegawai">0</h2>
+            </div>
+            <i class="fas fa-users"></i>
+          </div>
+
+          <div class="stat-card green">
+            <div>
+              <p>Pegawai Aktif</p>
+              <h2 id="pegawaiAktif">0</h2>
+            </div>
+            <i class="fas fa-user-check"></i>
+          </div>
+
+          <div class="stat-card orange">
+            <div>
+              <p>Pegawai Nonaktif</p>
+              <h2 id="pegawaiNonaktif">0</h2>
+            </div>
+            <i class="fas fa-user-times"></i>
+          </div>
+
+          <div class="stat-card purple">
+            <div>
+              <p>Total Jabatan</p>
+              <h2 id="totalJabatan">0</h2>
+            </div>
+            <i class="fas fa-briefcase"></i>
+          </div>
+        </div>
+
+        <div class="content-box">
+          <h3>Data Pegawai Terbaru</h3>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Pegawai</th>
+                  <th>Nama Pegawai</th>
+                  <th>Jabatan</th>
+                  <th>Departemen</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA PEGAWAI -->
+      <section id="pegawai" class="page">
+        <div class="content-box">
+          <div class="section-header">
+            <div>
+              <h3>Data Pegawai</h3>
+              <p>Kelola seluruh informasi pegawai.</p>
+            </div>
+
+            <button class="btn-primary" type="button" id="btnTambah">
+              <i class="fas fa-plus"></i>
+              Tambah Pegawai
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari nama atau ID pegawai..."
+            >
+
+            <select id="filterStatus">
+              <option value="">Semua Status</option>
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>ID Pegawai</th>
+                  <th>Nama Pegawai</th>
+                  <th>Jenis Kelamin</th>
+                  <th>Jabatan</th>
+                  <th>Departemen</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTable"></tbody>
+            </table>
+          </div>
+
+          <p id="dataCount" class="data-count"></p>
+        </div>
+      </section>
+
+      <!-- JABATAN -->
+      <section id="jabatan" class="page">
+        <div class="content-box">
+          <h3>Informasi Jabatan</h3>
+          <p>Daftar jabatan yang terdapat dalam sistem kepegawaian.</p>
+          <div id="positionList" class="position-list"></div>
+        </div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section id="laporan" class="page">
+        <div class="content-box">
+          <h3>Laporan Kepegawaian</h3>
+          <p>Ringkasan informasi data pegawai.</p>
+          <div id="reportContent"></div>
+
+          <button class="btn-primary" type="button" id="btnCetak">
+            <i class="fas fa-print"></i>
+            Cetak Laporan
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FORM MODAL -->
+  <div id="employeeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tambah Pegawai</h3>
+        <button type="button" class="close-btn" id="btnCloseForm">
+          &times;
+        </button>
+      </div>
+
+      <form id="employeeForm">
+        <input type="hidden" id="editId">
+
+        <label for="employeeId">ID Pegawai</label>
+        <input type="text" id="employeeId" required>
+
+        <label for="employeeName">Nama Pegawai</label>
+        <input type="text" id="employeeName" required>
+
+        <label for="gender">Jenis Kelamin</label>
+        <select id="gender" required>
+          <option value="">Pilih Jenis Kelamin</option>
+          <option value="Laki-laki">Laki-laki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+
+        <label for="position">Jabatan</label>
+        <select id="position" required>
+          <option value="">Pilih Jabatan</option>
+          <option value="Direktur">Direktur</option>
+          <option value="Manager">Manager</option>
+          <option value="Supervisor">Supervisor</option>
+          <option value="Staff Administrasi">Staff Administrasi</option>
+          <option value="Staff Keuangan">Staff Keuangan</option>
+          <option value="Staff IT">Staff IT</option>
+          <option value="Staff HRD">Staff HRD</option>
+          <option value="Staff Operasional">Staff Operasional</option>
+        </select>
+
+        <label for="department">Departemen</label>
+        <input type="text" id="department" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+
+        <label for="phone">Nomor Telepon</label>
+        <input type="tel" id="phone" required>
+
+        <label for="joinDate">Tanggal Masuk</label>
+        <input type="date" id="joinDate" required>
+
+        <label for="status">Status Pegawai</label>
+        <select id="status" required>
+          <option value="Aktif">Aktif</option>
+          <option value="Nonaktif">Nonaktif</option>
+        </select>
+
+        <div class="form-buttons">
+          <button type="button" class="btn-secondary" id="btnBatal">
+            Batal
+          </button>
+
+          <button type="submit" class="btn-primary">
+            Simpan Data
+          </button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <!-- JAVASCRIPT -->
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Detail Pegawai</h3>
+        <button type="button" class="close-btn" id="btnCloseDetail">
+          &times;
+        </button>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
 
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
